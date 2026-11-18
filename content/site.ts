@@ -1,9 +1,9 @@
 export const PROFILE = {
   name: "Viraj Vaghasia",
   /** The hero subhead. A claim about what the work is, not a measured figure — free text like `positioning`, no `method` required. */
-  tagline: "Backend services, data pipelines, and systems that cite their sources.",
+  tagline: "Backend and full-stack software for financial products, research and developer tools.",
   positioning:
-    "M.S. Computer Science candidate (May 2027) with three years of production software engineering experience, building backend services, data pipelines, and document retrieval systems.",
+    "Three years building production software at Decimal Point Analytics. Now completing an M.S. in Computer Science at USC, graduating May 2027, and building research data pipelines at USC ISI.",
   location: "Los Angeles, CA",
   email: "virajvaghasiamv907@gmail.com",
   links: [
@@ -17,13 +17,13 @@ export const EXPERIENCE = [
     role: "Research Assistant",
     org: "USC Information Sciences Institute",
     period: "May 2026 – present",
-    note: "Geological literature acquisition and classification for a critical-minerals research project.",
+    note: "Acquisition and organisation tooling for a critical-minerals research corpus; model-generated extraction rules checked before use.",
   },
   {
-    role: "Senior Software Engineer",
+    role: "Software Development Engineer → Senior Software Engineer",
     org: "Decimal Point Analytics",
     period: "Jul 2022 – Jul 2025",
-    note: "Financial data platforms: index tracking, maker-checker review workflows, loan and ESG portals.",
+    note: "Financial data platforms: index tracking, maker-checker review workflows, collateral management and ESG portals.",
   },
 ]
 
@@ -32,7 +32,7 @@ export const EDUCATION = [
     degree: "M.S. Computer Science",
     org: "University of Southern California",
     period: "Aug 2025 – May 2027",
-    note: "GPA 3.86/4.00. Algorithms, information retrieval, databases, applied NLP.",
+    note: "GPA 3.86/4.00. Algorithms, information retrieval, databases, applied NLP, machine learning, web technologies.",
   },
   {
     degree: "B.E. Information Technology",

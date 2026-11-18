@@ -1,0 +1,92 @@
+{
+  "asOf": "2026-11-05",
+  "checkedAt": "2026-11-16",
+  "papers": 57944,
+  "relevant": 10151,
+  "notRelevant": 47793,
+  "undecided": 0,
+  "journalCount": 16,
+  "journals": [
+    {
+      "journal": "American Mineralogist",
+      "papers": 6320,
+      "relevant": 491
+    },
+    {
+      "journal": "The Canadian Mineralogist",
+      "papers": 2060,
+      "relevant": 600
+    },
+    {
+      "journal": "Contributions to Mineralogy and Petrology",
+      "papers": 3993,
+      "relevant": 138
+    },
+    {
+      "journal": "Economic Geology",
+      "papers": 3392,
+      "relevant": 1182
+    },
+    {
+      "journal": "European Journal of Mineralogy",
+      "papers": 3096,
+      "relevant": 299
+    },
+    {
+      "journal": "Geological Society of America Bulletin",
+      "papers": 4660,
+      "relevant": 143
+    },
+    {
+      "journal": "Geology of Ore Deposits",
+      "papers": 1196,
+      "relevant": 429
+    },
+    {
+      "journal": "International Journal of Earth Sciences",
+      "papers": 2972,
+      "relevant": 54
+    },
+    {
+      "journal": "Mineralium Deposita",
+      "papers": 2246,
+      "relevant": 926
+    },
+    {
+      "journal": "Mineralogical Magazine",
+      "papers": 3100,
+      "relevant": 603
+    },
+    {
+      "journal": "Mineralogy and Petrology",
+      "papers": 1771,
+      "relevant": 315
+    },
+    {
+      "journal": "Minerals",
+      "papers": 10958,
+      "relevant": 1657
+    },
+    {
+      "journal": "Nature Geoscience",
+      "papers": 3311,
+      "relevant": 5
+    },
+    {
+      "journal": "Ore Geology Reviews",
+      "papers": 5603,
+      "relevant": 2991
+    },
+    {
+      "journal": "Physics and Chemistry of Minerals",
+      "papers": 2466,
+      "relevant": 13
+    },
+    {
+      "journal": "Resource Geology",
+      "papers": 800,
+      "relevant": 305
+    }
+  ],
+  "method": "Count data rows in each journal papers.csv in the classification-results export; relevant counts is_relevant=True. These are model decisions, not expert-verified relevance labels."
+}

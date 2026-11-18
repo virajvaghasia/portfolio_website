@@ -30,3 +30,10 @@ next-env.d.ts
 .DS_Store
 
 
+# Personal job-search work lives in ../Job Search/
+/job-search-2027/
+# Local design notes and agent configuration
+/.claude/
+/.superpowers/
+/DESIGN-BRIEF.md
+/docs/superpowers/

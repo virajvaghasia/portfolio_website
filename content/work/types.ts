@@ -52,13 +52,17 @@ export type Transcript = {
 }
 export type Link = { label: string; href: string }
 
-export type CaseStudy = {
+export type StudyBase = {
   slug: string
   title: string
   summary: string
   stack: string[]
   period: string
   links: Link[]
+}
+
+export type TechnicalCaseStudy = StudyBase & {
+  kind?: "technical"
   headline: Evidence
   problem: string[]
   mechanism: MechanismStep[]
@@ -67,3 +71,22 @@ export type CaseStudy = {
   transcript?: Transcript
   limits: string[]
 }
+
+
+export type ExperienceCaseStudy = StudyBase & {
+  kind: "experience"
+  role: string
+  introduction: string
+  projects: { title: string; stack: string; paragraphs: string[] }[]
+  teamwork: string[]
+  additionalWork: { title: string; detail: string }[]
+}
+
+export type OverviewCaseStudy = StudyBase & {
+  kind: "overview"
+  status: string
+  introduction: string
+  sections: { title: string; paragraphs: string[] }[]
+}
+
+export type CaseStudy = TechnicalCaseStudy | ExperienceCaseStudy | OverviewCaseStudy

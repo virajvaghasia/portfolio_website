@@ -196,7 +196,7 @@ html { background: #e3e0d9; }
 .site .cs-head .ctas { margin-top: 28px; }
 
 .site .cs-lead { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; margin-top: 64px; padding-top: 22px; border-top: 3px solid var(--rule); }
-.site .cs-lead b { grid-column: 1 / span 7; white-space: nowrap; font-size: clamp(56px, 7vw, 108px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.85; color: var(--accent); font-variant-numeric: tabular-nums; }
+.site .cs-lead b { grid-column: 1 / span 7; overflow-wrap: anywhere; font-size: clamp(36px, 5vw, 72px); font-weight: 700; letter-spacing: -0.055em; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
 .site .cs-lead > div { grid-column: 8 / span 5; padding-bottom: 6px; }
 
 .site .cs-sec { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 88px; padding-top: 20px; border-top: 1px solid var(--rule); }
@@ -268,3 +268,26 @@ html { background: #e3e0d9; }
   .site .win-body { padding: 16px 14px; }
   .site .next { flex-direction: column; gap: 6px; margin-top: 64px; }
 }
+
+.site .corpus-table { width: 100%; margin-top: 32px; border-collapse: collapse; font-size: 14px; }
+.site .corpus-table caption { text-align: left; margin-bottom: 12px; color: var(--muted); font-size: 12px; }
+.site .corpus-table th, .site .corpus-table td { border-bottom: 1px solid var(--hair); padding: 10px 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.site .corpus-table th:first-child { text-align: left; font-weight: 500; }
+.site .corpus-table thead, .site .corpus-table tfoot { font-weight: 600; }
+@media (max-width: 600px) { .site .corpus-table { font-size: 11px; } .site .corpus-table th, .site .corpus-table td { padding: 8px 4px; } }
+
+.site .experience-stack { margin-top: 22px; color: var(--muted); font-size: 14px; }
+.site .experience-intro { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--hair); }
+.site .experience-intro p { max-width: 70ch; }
+.site .experience-tech { margin-bottom: 18px; }
+.site .experience-products { list-style: none; padding: 0; display: grid; gap: 24px; }
+.site .experience-products h3 { font-size: 18px; }
+.site .experience-products p { margin-top: 6px; color: var(--muted); max-width: 65ch; }
+.site .experience-note { margin-top: 48px; font-size: 13px; color: var(--muted); }
+
+.site .hero-summary { max-width: 60ch; margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+.site .recording-note { margin-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* WCAG 2.2 target size: standalone text links get a 24px-tall hit area without changing the type. */
+.site .back a, .site .cap a, .site .recording-note a { display: inline-block; padding-block: 5px; }

@@ -8,7 +8,7 @@ export default function NotFound() {
     <main id="main" className="nf wrap">
       <p className="lab">404</p>
       <h1>Page not found</h1>
-      <p>There is nothing at this address. Both case studies and everything else on this site are linked from the home page.</p>
+      <p>There is nothing at this address. You can find all projects on the home page.</p>
       <p className="ctas">
         <Link className="btn" href="/">
           ← Back home

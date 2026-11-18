@@ -10,7 +10,7 @@ const parts = t.answer.split("\n\n")[0].split(/\[\[(\d)\]\]\(#src-\d\)/)
 
 export function LiveWindow() {
   return (
-    <figure className="window" aria-label="The deployed SQLAlchemy Upgrade Agent answering a question">
+    <figure className="window" aria-label="Recorded SQLAlchemy Upgrade Agent response">
       <div className="chrome" aria-hidden="true">
         <i /><i /><i />
         <span className="url">virajvaghasia--sqlalchemy-upgrade-agent.modal.run</span>
@@ -28,6 +28,7 @@ export function LiveWindow() {
             )}
           </p>
         </div>
+        <p className="recording-note">Recorded September 2026 with an earlier hosted model. <a href="/work/sqlalchemy-upgrade-agent">Current service and evaluation details →</a></p>
         <ul className="srcs">
           {t.sources.map((s) => (
             <li key={s.n} className={s.cited ? "" : "uncited"}>

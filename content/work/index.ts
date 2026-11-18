@@ -1,15 +1,30 @@
-import type { CaseStudy } from "./types"
-import { sqlalchemyUpgradeAgent } from "./sqlalchemy-upgrade-agent"
-import { geochemPipeline } from "./geochem-pipeline"
+import type { CaseStudy } from "./types";
+import { sqlalchemyUpgradeAgent } from "./sqlalchemy-upgrade-agent";
+import { geochemPipeline } from "./geochem-pipeline";
 
-const STUDIES: CaseStudy[] = [sqlalchemyUpgradeAgent, geochemPipeline]
+import { purelane } from "./purelane";
+import { decimalPointAnalytics } from "./decimal-point-analytics";
+import { danceWithAI } from "./dance-with-ai";
+
+const STUDIES: CaseStudy[] = [
+  sqlalchemyUpgradeAgent,
+  geochemPipeline,
+  purelane,
+  decimalPointAnalytics,
+  danceWithAI,
+];
 
 export function allCaseStudies(): CaseStudy[] {
-  return STUDIES
+  return STUDIES;
 }
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
-  return STUDIES.find((s) => s.slug === slug)
+  return STUDIES.find((s) => s.slug === slug);
 }
 
-export type { CaseStudy, Evidence, Transcript, TranscriptSource } from "./types"
+export type {
+  CaseStudy,
+  Evidence,
+  Transcript,
+  TranscriptSource,
+} from "./types";

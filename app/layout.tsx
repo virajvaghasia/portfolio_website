@@ -7,10 +7,11 @@ import "@/components/site/charts.css"
 import "./site.css"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-website-seven-hazel-47.vercel.app"),
   title: "Viraj Vaghasia · Software Engineer",
   description:
     "M.S. Computer Science candidate building backend services, data pipelines and document retrieval systems. Case studies with the measurements behind them.",
-  keywords: ["software engineer", "backend", "information retrieval", "Python", "TypeScript"],
+  keywords: ["software engineer", "backend", "full-stack", "data pipelines", "retrieval-augmented generation", "information retrieval", "Python", "TypeScript", "FastAPI", "React"],
   authors: [{ name: "Viraj Vaghasia" }],
   openGraph: {
     title: "Viraj Vaghasia · Software Engineer",

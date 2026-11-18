@@ -1,4 +1,4 @@
-import { RECALL_STEPS, END_TO_END, CLAIMS, INJECTION, LEDGER, LEDGER_AS_OF, fmt } from "./data"
+import { RECALL_STEPS, END_TO_END, CLAIMS, INJECTION, GEOCHEM_CORPUS, fmt } from "./data"
 
 /**
  * Charts drawn from the measured figures. Built in HTML rather than SVG so the
@@ -40,14 +40,14 @@ export function RecallChart() {
         )
       })}
       <div className="ch-row ch-miss" aria-hidden="true">
-        <span className="ch-label">End to end: answer correct</span>
+        <span className="ch-label">Local qwen: page found & answered</span>
         <div className="ch-track">
           <span className="ch-gap" style={{ left: pos(END_TO_END), width: `calc(${pos(0.64)} - ${pos(END_TO_END)})` }} />
           <span className="ch-dot" style={{ left: pos(END_TO_END) }} />
         </div>
         <span className="ch-val">{END_TO_END.toFixed(2)}</span>
       </div>
-      <figcaption>recall@5 on 100 hand-verified questions. The hatched gap is lost in generation, not search.</figcaption>
+      <figcaption>Historical retrieval snapshot: 91 answerable questions in a 100-question hand-verified set. The 0.42 row is the local qwen baseline, not the current hosted demo.</figcaption>
     </figure>
   )
 }
@@ -99,32 +99,21 @@ export function InjectionChart() {
   )
 }
 
-export function LedgerBar() {
-  const total = LEDGER.reduce((a, r) => a + r.n, 0)
+export function CorpusChart() {
+  const corpus = GEOCHEM_CORPUS
+  const outcomes = [
+    { label: "Model-selected candidates", n: corpus.relevant },
+    { label: "Model marked not relevant", n: corpus.notRelevant },
+  ]
   return (
-    <figure
-      className="ch ch-ledger"
-      role="img"
-      aria-label={`Acquisition ledger: ${LEDGER.map((r) => `${r.status} ${fmt(r.n)}`).join(", ")}`}
-    >
+    <figure className="ch ch-ledger" role="img" aria-label={`${fmt(corpus.papers)} classified papers across ${corpus.journalCount} journals: ${fmt(corpus.relevant)} model-selected candidates and ${fmt(corpus.notRelevant)} marked not relevant. Not an accuracy measurement.`}>
       <div className="ch-stack" aria-hidden="true">
-        {LEDGER.map((r, i) => (
-          <span key={r.status} className={`s${i + 1}`} style={{ flexGrow: r.n }} />
-        ))}
+        {outcomes.map((row, i) => <span key={row.label} className={`s${i + 1}`} style={{ flexGrow: row.n }} />)}
       </div>
       <ul className="ch-legend" aria-hidden="true">
-        {LEDGER.map((r, i) => (
-          <li key={r.status}>
-            <i className={`s${i + 1}`} />
-            <code>{r.status}</code>
-            <span>{fmt(r.n)}</span>
-          </li>
-        ))}
+        {outcomes.map((row, i) => <li key={row.label}><i className={`s${i + 1}`} /><span>{row.label}</span><span>{fmt(row.n)}</span></li>)}
       </ul>
-      <figcaption>
-        Every article is one ledger row, {fmt(total)} in all, as of {LEDGER_AS_OF}. Resuming is re-running the
-        command.
-      </figcaption>
+      <figcaption>Classification-results export, {corpus.asOf}; checked {corpus.checkedAt}. Model decisions awaiting expert review, not an accuracy score or a live download counter.</figcaption>
     </figure>
   )
 }
@@ -138,8 +127,8 @@ export const AGENT_FLOW = [
 ]
 
 export const PIPE_FLOW = [
-  { k: "ledger", t: "one row per article, seven states" },
-  { k: "OA first", t: "a fifth needs no login" },
+  { k: "ledger", t: "one row per article, persistent state" },
+  { k: "OA first", t: "direct open-access retrieval needs no login" },
   { k: "%PDF", t: "header checked before size" },
   { k: "3 kinds", t: "of block, three responses" },
   { k: "recipe", t: "JSON per platform, not code" },

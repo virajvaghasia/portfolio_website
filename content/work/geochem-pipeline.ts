@@ -1,89 +1,75 @@
-import type { CaseStudy } from "./types"
+import type { TechnicalCaseStudy as CaseStudy } from "./types"
+import snapshot from "./geochem-snapshot.json"
 
 export const geochemPipeline: CaseStudy = {
   slug: "geochem-pipeline",
   title: "Geological literature acquisition pipeline",
   summary:
-    "A restartable pipeline that acquires, organises and classifies geology journal articles for a critical-minerals research project at USC ISI.",
-  stack: ["Python", "SQLite", "Playwright", "Crossref API", "pytest"],
+    "A restartable acquisition and organisation pipeline feeding a critical-minerals research corpus at USC ISI: 57,944 classified papers across 16 journals in the latest verified results export.",
+  stack: ["Python", "SQLite", "Playwright", "Crossref API", "vLLM", "pytest"],
   period: "May 2026 – present",
   links: [],
   headline: {
-    claim: "Articles acquired",
-    value: "33,169",
-    basis: "status='downloaded' rows in the acquisition ledger",
-    method:
-      "Rows with status 'downloaded' in the acquisition ledger: sqlite3 acquire/_state/ledger.db \"select count(*) from articles where status='downloaded'\". The figure grows as the pipeline runs. It moved by four during the half hour this page was last checked.",
-    asOf: "2026-09-20",
+    claim: "Papers in the classified research corpus",
+    value: snapshot.papers.toLocaleString("en-US"),
+    basis: `${snapshot.journalCount} journals · results export ${snapshot.asOf} · checked ${snapshot.checkedAt}`,
+    method: "Count data rows in every journal papers.csv in the classification-results export, excluding headers. All 57,944 DOIs are unique. This is the corpus processed by the lab classifier, not a live download-ledger count. I built the acquisition pipeline, not the classifier.",
+    asOf: snapshot.asOf,
   },
   problem: [
-    "A research group needed a large, correctly structured corpus of geology papers to classify for byproduct-mineral content, across dozens of journals on different publisher platforms.",
-    "The existing approach was one hand-written scraper per journal, the largest around 3,900 lines. Adding a publisher meant writing and testing new code, and every scraper carried its own quiet failure modes.",
+    "Researchers studying critical minerals needed a corpus of journal papers with the PDFs, supplementary files and metadata kept together. Acquisition had to work across publisher platforms and survive interrupted downloads.",
+    "I built the acquisition and organisation tooling and ran and scored the lab classifier’s evaluation. The classifier itself is the lab’s work. Its merged export provides the corpus-scale figures on this page.",
   ],
   mechanism: [
-    {
-      step: "The ledger is the checkpoint",
-      detail:
-        "A SQLite row per article carries one of seven states: pending, downloaded, failed, oa_miss, parked, skipped. Resuming is re-running the same command: the system reads what it has rather than walking the disk or consulting a run flag, so there is no separate resume path that can be wrong.",
-    },
-    {
-      step: "Open access first, credentials second",
-      detail:
-        "An unauthenticated tier resolves free PDFs through Unpaywall and lands roughly a fifth of the corpus with no login at all. Only what remains goes to the browser tier, which drives Playwright through the university library proxy on a live SSO session.",
-    },
-    {
-      step: "Validate before saving",
-      detail:
-        "Every downloaded byte-stream is checked for the %PDF header before its size, deliberately: a short HTML challenge page is 'not a PDF', and calling it 'too small' would point the diagnosis at a truncated download instead of the block that really happened. Saving a paywall page as if it were an article was the most common failure of the scrapers this replaced.",
-    },
-    {
-      step: "Classify the failure, then react to it",
-      detail:
-        "A login redirect, a bot challenge and a rate-limit block are three different events. The first parks the article for a human; the second is solvable, so it waits and retries; the third means the institutional IP is at risk, so the batch halts after three consecutive blocks with an escalating 3-to-30-minute backoff. Retrying through the third is how you lose library access for everyone on the network.",
-    },
-    {
-      step: "Ask the library which platform carries a journal",
-      detail:
-        "A DOI resolves to the publisher's canonical host, but a library licenses the same content through whatever platform it has an agreement with, under URLs sharing no domain; inferring the platform from the DOI host is therefore inferring the wrong thing. That nearly cost 2,856 acquirable articles: European Journal of Mineralogy's DOIs point at a host the university proxy does not carry, while the catalogue record says GeoScienceWorld serves the volumes in question. A catalogue phase now reads the library's own record, parses its full-text availability into providers and coverage, follows the resolver link and reads the journal's path segment off the URL it lands on. For that journal the answer is eurjmin, which cannot be guessed. The obvious guess is wrong. Routes are stored per journal and overlaid onto the recipe when it loads, so onboarding a journal edits nothing in the repository.",
-    },
-    {
-      step: "Learn recipes instead of writing scrapers",
-      detail:
-        "A publisher is a JSON recipe, not a module. A local 7B model proposes one from a single open-access article and four deterministic checks decide whether it ships: schema, then a leak check, then re-derivation, then supplements. The model never decides.",
-    },
+    { step: "Track every article in a ledger", detail: "A SQLite record holds the article’s acquisition state. A run resumes from those records instead of inferring progress from filenames or a process flag. Open-access retrieval runs first; remaining papers use an authenticated Playwright browser through the university library proxy." },
+    { step: "Use recipes for publisher differences", detail: "Publisher-specific extraction rules live in JSON recipes. Qwen2.5-72B, served on vLLM, proposes a recipe from an open-access article. Deterministic checks validate the schema, check for leaks, re-derive the result and verify supplementary-file handling before accepting it." },
+    { step: "Check bytes and classify failures", detail: "The downloader checks the PDF signature before accepting a response, so an HTML login or challenge page cannot silently become an article PDF. Login expiry, access challenges and rate limits have distinct handling. Backoff increases from three to thirty minutes, and repeated blocks stop the batch." },
+    { step: "Resolve access through the library catalogue", detail: "A DOI, the article’s persistent identifier, can point to a publisher host that the university does not license. The catalogue lookup finds the platform carrying the licensed content. This made European Journal of Mineralogy reachable through GeoScienceWorld without guessing a route from the DOI domain." },
+    { step: "Keep papers, metadata and supplements together", detail: "The organiser files articles by journal, year, volume and DOI, with YAML metadata and a Supplementary_Files folder. Supplements are fetched through verified recipe rules. A content-hash audit caught discarded supplementary files and an ignored year filter that filename comparisons had missed." },
+    { step: "Verify the archival handoff", detail: "The lab pipeline runs acquisition, supplementary-file handling, organisation and classification before archival. Layout checks and SHA-256 manifests verify the files copied to the archive. A matching hash checks transfer integrity; it does not validate the classifier’s scientific judgment." },
   ],
   evidence: [
     {
-      claim: "Articles acquired",
-      value: "33,169",
-      method:
-        "Count of ledger rows with status 'downloaded', across 10 journals. Eight of them carry 99.95% of the total; the other two have 14 and 3.",
-      asOf: "2026-09-20",
+      claim: "Papers in the classified corpus",
+      value: snapshot.papers.toLocaleString("en-US"),
+      method: "Recomputed from all 16 journal papers.csv exports. There are 57,944 data rows and 57,944 unique DOIs; no cross-journal duplicate DOIs. The export is dated 2026-11-05 and was checked 2026-11-16. This is processed corpus scale, not today's download total.",
+      asOf: snapshot.asOf,
     },
     {
-      claim: "Publisher platforms driven by a recipe rather than code",
-      value: "4",
-      method: "File count of acquire/recipes/*.json.",
+      claim: "Journals represented in the classified export",
+      value: String(snapshot.journalCount),
+      method: "Count journal directories containing papers.csv in the classification-results export; each contributes rows to the classified corpus total.",
+      asOf: snapshot.asOf,
     },
     {
-      claim: "Tests",
-      value: "484",
-      method:
-        "pytest -q --collect-only -m \"not network\" reports 477/484 collected, 7 deselected. The suite is still growing.",
-      asOf: "2026-09-20",
+      claim: "Candidates marked relevant by the lab model",
+      value: snapshot.relevant.toLocaleString("en-US"),
+      method: "Count is_relevant=True across the journal CSVs: 10,151 of 57,944 (17.5%). These are model selections for domain-expert review, not verified discoveries or an accuracy score. A 2026-11-05 Canadian Mineralogist top-up explains the one-paper increase over the old 10,150 summary.",
+      asOf: snapshot.asOf,
     },
     {
-      claim: "Articles reachable only once the access route came from the library rather than the DOI",
-      value: "2,683",
-      method:
-        "Ledger rows with status 'downloaded' for European Journal of Mineralogy, whose DOIs resolve to a host the university proxy does not carry. Before the catalogue phase the journal could not be onboarded at all; the figure is still climbing against roughly 2,856 acquirable.",
-      asOf: "2026-09-20",
+      claim: "Papers marked not relevant by the model",
+      value: snapshot.notRelevant.toLocaleString("en-US"),
+      method: "Count is_relevant=False across the same export. Relevant and not-relevant rows sum to the classified total.",
+      asOf: snapshot.asOf,
     },
     {
-      claim: "Gold open-access papers recovered by one parsing fix",
-      value: "~899",
-      method:
-        "Unpaywall frequently reports is_oa true with url_for_pdf null. Treating that as 'not open access' had been skipping these; returning the landing URL and letting the fetch path derive the PDF recovered them.",
+      claim: "Undecided rows in this export",
+      value: String(snapshot.undecided),
+      method: "Every row in the merged export has an explicit True or False is_relevant value. Zero undecided is export completeness, not proof that the classifications are correct.",
+      asOf: snapshot.asOf,
+    },
+    {
+      claim: "Rule proposal model",
+      value: "Qwen2.5-72B / vLLM",
+      method: "The acquisition model client records a served model proposing extraction rules, with deterministic verification deciding whether they ship. This replaced the earlier local 7B model on 2026-09-30; reviewed 2026-11-16.",
+      asOf: "2026-11-16",
+    },
+    {
+      claim: "Archive integrity checks",
+      value: "SHA-256",
+      method: "The archival runbook requires classification, layout validation, file manifests and destination hash verification. This describes the required gate, not a measured success rate or a count of archived files.",
+      asOf: "2026-11-16",
     },
   ],
   rejected: [],
@@ -91,6 +77,7 @@ export const geochemPipeline: CaseStudy = {
     "The classifier this corpus feeds is the lab's work, not mine. I built the acquisition pipeline and ran and scored the classifier's evaluation.",
     "The reference set it was evaluated against was labelled by a domain expert, not by me.",
     "Nobody has verified the production classification output, so the pipeline surfaces candidates for expert review rather than identifying relevant papers.",
+    "These figures describe the 2026-11-05 merged results export, checked locally on 2026-11-16. New acquisitions are not included until classified and exported. The live worker was unreachable during this check, so no current download or NAS-wide supplement total is claimed.",
     "The source is a private lab repository, so there is no code to link here.",
   ],
 }

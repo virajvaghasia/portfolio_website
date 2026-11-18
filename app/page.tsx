@@ -1,11 +1,17 @@
 import Link from "next/link"
+import type { Metadata } from "next"
 import { RESUME } from "@/components/site/chrome"
 import { PROFILE, EXPERIENCE, EDUCATION, PUBLICATIONS } from "@/content/site"
 import { sqlalchemyUpgradeAgent as agent } from "@/content/work/sqlalchemy-upgrade-agent"
+import { decimalPointAnalytics as dpa } from "@/content/work/decimal-point-analytics"
+import { purelane } from "@/content/work/purelane"
+import { danceWithAI } from "@/content/work/dance-with-ai"
 import { geochemPipeline as pipe } from "@/content/work/geochem-pipeline"
-import { RecallChart, ClaimsWaffle, InjectionChart, LedgerBar, AGENT_FLOW, PIPE_FLOW } from "@/components/site/charts"
+import { RecallChart, CorpusChart, AGENT_FLOW, PIPE_FLOW } from "@/components/site/charts"
 import { LiveWindow } from "@/components/site/live-window"
-import { verdict } from "@/components/site/data"
+import { GEOCHEM_CORPUS, fmt } from "@/components/site/data"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 function Steps({ steps, label }: { steps: { k: string; t: string }[]; label: string }) {
   return (
@@ -22,8 +28,6 @@ function Steps({ steps, label }: { steps: { k: string; t: string }[]; label: str
 }
 
 export default function Home() {
-  // The first rejected change is the retraction, told in full above the list.
-  const rest = agent.rejected!.slice(1)
   return (
     <>
       <main id="main">
@@ -33,8 +37,9 @@ export default function Home() {
               <span className="dot" aria-hidden="true" /> Open to software engineer new-grad roles from May 2027
             </p>
             <h1>
-              I build systems that cite their sources, and I publish the numbers <em>when they miss.</em>
+              I build software for analysts, researchers, and <em>developers.</em>
             </h1>
+            <p className="hero-summary">{PROFILE.positioning}</p>
             <p className="ctas">
               <a className="btn" href={RESUME} target="_blank" rel="noopener">
                 View resume (PDF)
@@ -46,7 +51,7 @@ export default function Home() {
             <img src="/mypic.png" alt="Viraj Vaghasia" width={370} height={314} />
             <dl className="facts">
               <div><dt>Now</dt><dd>M.S. Computer Science, USC · Research assistant, USC ISI</dd></div>
-              <div><dt>Before</dt><dd>3 years, Senior Software Engineer, Decimal Point Analytics</dd></div>
+              <div><dt>Before</dt><dd>3 years at Decimal Point Analytics · Promoted to Senior Software Engineer</dd></div>
               <div><dt>Based in</dt><dd>{PROFILE.location}</dd></div>
             </dl>
           </div>
@@ -65,7 +70,7 @@ export default function Home() {
           <div className="duo">
             <div>
               <p className="cap">
-                The live service, answering a real question
+                A recorded answer from the service
                 <a href={agent.links[0].href}>Try it ↗</a>
               </p>
               <LiveWindow />
@@ -77,30 +82,6 @@ export default function Home() {
           </div>
 
           <Steps steps={AGENT_FLOW} label="How a question is answered" />
-
-          <div className="duo">
-            <ClaimsWaffle />
-            <InjectionChart />
-          </div>
-
-          <aside className="retract" aria-labelledby="rt">
-            <h3 id="rt">Retracted</h3>
-            <div>
-              <p className="serif">
-                <s>&ldquo;The agent architecture reasons worse than the pipeline.&rdquo;</s> I published that, then
-                withdrew it. The agent was truncating every passage to 600 characters against a median of 1,299. On
-                the full text it scores 0.43, level with the pipeline.
-              </p>
-              <ul className="rej" aria-label="Other changes that did not ship">
-                {rest.map((r) => (
-                  <li key={r.change}>
-                    <span className="badge">{verdict(r.outcome)}</span>
-                    <span>{r.change}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
 
           <p className="links">
             <Link className="btn line" href="/work/sqlalchemy-upgrade-agent">Read the case study →</Link>
@@ -117,19 +98,19 @@ export default function Home() {
               <p className="lab">{pipe.period} · USC ISI · {pipe.stack.join(" / ")}</p>
               <h2 id="t2">Geological literature pipeline</h2>
               <p className="sum">
-                Acquires and organises geology journal articles for a critical-minerals research project. The
-                checkpoint is a ledger row, never a flag, so resuming an interrupted run is re-running the command.
+                I built the acquisition and organisation tooling for a critical-minerals research corpus. It feeds
+                the lab’s classifier, whose latest export covers {fmt(GEOCHEM_CORPUS.papers)} papers across {GEOCHEM_CORPUS.journalCount} journals.
               </p>
             </div>
           </header>
 
           <div className="ledger">
-            <LedgerBar />
+            <CorpusChart />
             <dl className="stats">
-              <div><dt>journals</dt><dd>10</dd></div>
-              <div><dt>tests</dt><dd>{pipe.evidence[2].value}</dd></div>
-              <div><dt>platforms driven by JSON recipes, not code</dt><dd>{pipe.evidence[1].value}</dd></div>
-              <div><dt>open-access papers recovered by one parsing fix</dt><dd>{pipe.evidence[4].value}</dd></div>
+              <div><dt>papers in the classified corpus</dt><dd>{fmt(GEOCHEM_CORPUS.papers)}</dd></div>
+              <div><dt>journals in the results export</dt><dd>{GEOCHEM_CORPUS.journalCount}</dd></div>
+              <div><dt>model-selected candidates for review</dt><dd>{fmt(GEOCHEM_CORPUS.relevant)}</dd></div>
+              <div><dt>share selected by the model</dt><dd>{(GEOCHEM_CORPUS.relevant / GEOCHEM_CORPUS.papers * 100).toFixed(1)}%</dd></div>
             </dl>
           </div>
 
@@ -138,8 +119,9 @@ export default function Home() {
           <div className="duo">
             <p className="serif">
               A DOI points at the publisher&rsquo;s host, but the library licenses the journal through whatever
-              platform it has an agreement with. Asking the library catalogue instead of guessing from the DOI made one
-              journal reachable at all: <strong>{pipe.evidence[3].value}</strong> articles so far, of roughly 2,856.
+              platform it has an agreement with. Asking the library catalogue instead of guessing from the DOI made
+              European Journal of Mineralogy reachable. The current generator uses Qwen2.5-72B on vLLM to propose
+              extraction rules; deterministic checks decide what ships.
             </p>
             <table className="route">
               <caption>European Journal of Mineralogy</caption>
@@ -154,6 +136,44 @@ export default function Home() {
           <p className="links">
             <Link className="btn line" href="/work/geochem-pipeline">Read the case study →</Link>
           </p>
+        </article>
+
+        <article className="proj wrap" aria-labelledby="t3">
+          <header className="proj-top">
+            <span className="no" aria-hidden="true">03</span>
+            <div>
+              <p className="lab">{purelane.period} · {purelane.stack.join(" / ")}</p>
+              <h2 id="t3">{purelane.title}</h2>
+              <p className="sum">{purelane.summary}</p>
+            </div>
+          </header>
+          <div className="duo">
+            {purelane.sections.slice(0, 2).map((section) => (
+              <div key={section.title}><h3>{section.title}</h3><p>{section.paragraphs[0]}</p></div>
+            ))}
+          </div>
+          <p className="links"><Link className="btn line" href="/work/purelane">Read the project notes →</Link><span>Private source · Pre-alpha</span></p>
+        </article>
+
+        <article className="proj wrap" aria-labelledby="t4">
+          <header className="proj-top">
+            <span className="no" aria-hidden="true">04</span>
+            <div>
+              <p className="lab">{dpa.period} · Production engineering · {dpa.stack.join(" / ")}</p>
+              <h2 id="t4">{dpa.title}</h2>
+              <p className="sum">{dpa.summary}</p>
+            </div>
+          </header>
+          <div className="duo">
+            <div><h3>Financial products, from interface to workflow</h3><p>I built interactive index views in React and FastAPI and a Django maker-checker workflow that blocked unreviewed records from publication. Other shipped work included fund-data collection, startup–investor matchmaking and a news portal.</p></div>
+            <div><h3>Product delivery & engineering leadership</h3><p>I led development of the Collateral Management System and the ESG portal, managed two engineers, gathered analyst requirements and onboarded teammates. I also mentored them through Vue.js and Flask training and code reviews.</p></div>
+          </div>
+          <p className="links"><Link className="btn line" href="/work/decimal-point-analytics">Read the case study →</Link><span>Employer projects · Source private</span></p>
+        </article>
+
+        <article className="proj wrap" aria-labelledby="t5">
+          <header className="proj-top"><span className="no" aria-hidden="true">05</span><div><p className="lab">{danceWithAI.period} · Academic team project</p><h2 id="t5">{danceWithAI.title}</h2><p className="sum">{danceWithAI.summary}</p></div></header>
+          <p className="links"><Link className="btn line" href="/work/dance-with-ai">Read the project notes →</Link><a href={danceWithAI.links[0].href}>Published paper ↗</a></p>
         </article>
 
         <section className="rec wrap" id="record" aria-label="Experience, education and papers">
