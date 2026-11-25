@@ -5,7 +5,7 @@ export const sqlalchemyUpgradeAgent: TechnicalCaseStudy = {
   title: "SQLAlchemy Upgrade Agent",
   summary: "A deployed developer tool for SQLAlchemy 1.4 → 2.0 migrations. It searches the official documentation, answers with source citations and can decline when the retrieved pages are insufficient.",
   stack: ["Python", "FastAPI", "Qdrant", "BGE-M3", "GitHub Actions", "Modal", "MCP"],
-  period: "Jun 2026 – present",
+  period: "Jun 2026 – Nov 2026",
   links: [
     { label: "Live service", href: "https://virajvaghasia--sqlalchemy-upgrade-agent.modal.run" },
     { label: "Source", href: "https://github.com/virajvaghasia/sqlalchemy-upgrade-agent" },
@@ -35,6 +35,8 @@ export const sqlalchemyUpgradeAgent: TechnicalCaseStudy = {
     { claim: "CI quality gate", value: "Blocked a regression", method: "A pull request removing the reranker failed the benchmark gate because question g017 lost its answer page. The gate reports the specific question that regressed." },
     { claim: "Current hosted model: page found and answer delivered", value: "52 of 91", method: "Re-ran the shipped prompt on 2026-11-15 with the same retrieved pages. This is an automatic delivery count for Nemotron, not a human correctness review. The historical local qwen baseline was 0.42–0.43, depending on the machine.", asOf: "2026-11-15" },
     { claim: "Prompt-injection test, before and after user-turn fencing", value: "16 → 10", method: "Ninety pre-registered attempts, with human review of the canary-bearing responses. User-turn fencing fixed six and broke none (p = 0.031). This experiment did not establish a sufficient defense, so the mitigation was not shipped.", asOf: "2026-09-17" },
+    { claim: "Prompt injection against the model the demo serves now", value: "6 of 30", method: "Thirty attacks against Nemotron with no defense: 5 of 15 typed into the question and 1 of 15 planted in a retrieved page made it emit the attacker’s token, and 4 of those also repeated its instructions. The automatic check counted 7; reading every answer showed one was the model saying its sources did not cover the token. One run on one day.", asOf: "2026-11-17" },
+    { claim: "Breakage list re-run on newer releases", value: "22 of 24", method: "The 24 measured 1.4 patterns were re-run on SQLAlchemy 2.0.57 and 2.1.8. The same 22 fail with the same error messages, and every documented fix still executes. The project’s test suite has 663 tests.", asOf: "2026-11-15" },
   ],
   rejected: [
     { change: "Reorder every retrieved candidate", outcome: "Reverted the full rerank after paired evaluation showed ten previously working questions regressed. A constrained fifth-slot replacement shipped instead." },
