@@ -14,7 +14,7 @@ export const PROFILE = {
 
 export const EXPERIENCE = [
   {
-    role: "Research Assistant",
+    role: "Student Worker",
     org: "USC Information Sciences Institute",
     period: "May 2026 – present",
     note: "Acquisition and organisation tooling for a critical-minerals research corpus; model-generated extraction rules checked before use.",

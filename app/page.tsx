@@ -50,7 +50,7 @@ export default function Home() {
           <div className="hero-side">
             <img src="/mypic.png" alt="Viraj Vaghasia" width={370} height={314} />
             <dl className="facts">
-              <div><dt>Now</dt><dd>M.S. Computer Science, USC · Research assistant, USC ISI</dd></div>
+              <div><dt>Now</dt><dd>M.S. Computer Science, USC · Student worker, USC ISI</dd></div>
               <div><dt>Before</dt><dd>3 years at Decimal Point Analytics · Promoted to Senior Software Engineer</dd></div>
               <div><dt>Based in</dt><dd>{PROFILE.location}</dd></div>
             </dl>
