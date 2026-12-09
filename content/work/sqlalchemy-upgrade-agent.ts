@@ -5,7 +5,7 @@ export const sqlalchemyUpgradeAgent: TechnicalCaseStudy = {
   title: "SQLAlchemy Upgrade Agent",
   summary: "A deployed developer tool for SQLAlchemy 1.4 → 2.0 migrations. It searches the official documentation, answers with source citations and can decline when the retrieved pages are insufficient.",
   stack: ["Python", "FastAPI", "Qdrant", "BGE-M3", "GitHub Actions", "Modal", "MCP"],
-  period: "Jun 2026 – Dec 2026",
+  period: "Jun 2026 – Nov 2026",
   links: [
     { label: "Live service", href: "https://virajvaghasia--sqlalchemy-upgrade-agent.modal.run" },
     { label: "Source", href: "https://github.com/virajvaghasia/sqlalchemy-upgrade-agent" },
