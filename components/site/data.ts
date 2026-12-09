@@ -6,6 +6,7 @@ export const RECALL_STEPS = [
   { label: "Collapse cross-version twins", value: 0.516 },
   { label: "Fuse with BM25 on rank", value: 0.63 },
   { label: "Cross-encoder promotes seat 5", value: 0.64 },
+  { label: "Symptom glossary for BM25", value: 0.68 },
 ] as const
 export const END_TO_END = 0.42
 

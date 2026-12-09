@@ -47,7 +47,7 @@ export function RecallChart() {
         </div>
         <span className="ch-val">{END_TO_END.toFixed(2)}</span>
       </div>
-      <figcaption>Historical retrieval snapshot: 91 answerable questions in a 100-question hand-verified set. The 0.42 row is the local qwen baseline, not the current hosted demo.</figcaption>
+      <figcaption>Historical retrieval snapshot: 91 answerable questions in a 100-question hand-verified set. The 0.42 row is the local qwen baseline, measured against the 0.64 ceiling before the glossary; it is not the current hosted demo.</figcaption>
     </figure>
   )
 }
