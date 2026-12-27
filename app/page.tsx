@@ -8,6 +8,7 @@ import { purelane } from "@/content/work/purelane"
 import { danceWithAI } from "@/content/work/dance-with-ai"
 import { geochemPipeline as pipe } from "@/content/work/geochem-pipeline"
 import { RecallChart, CorpusChart, AGENT_FLOW, PIPE_FLOW } from "@/components/site/charts"
+import { DemoFigure } from "@/components/site/demo-figure"
 import { LiveWindow } from "@/components/site/live-window"
 import { GEOCHEM_CORPUS, fmt } from "@/components/site/data"
 
@@ -148,11 +149,19 @@ export default function Home() {
             </div>
           </header>
           <div className="duo">
-            {purelane.sections.slice(0, 2).map((section) => (
-              <div key={section.title}><h3>{section.title}</h3><p>{section.paragraphs[0]}</p></div>
-            ))}
+            <div>
+              <p className="cap">
+                One planted line, struck out
+                <a href={purelane.links[0].href}>Try it ↗</a>
+              </p>
+              {purelane.figure ? <DemoFigure figure={purelane.figure} /> : null}
+            </div>
+            <div>
+              <h3>{purelane.sections[0].title}</h3><p>{purelane.sections[0].paragraphs[0]}</p>
+              {purelane.evidence ? <ul className="ev">{purelane.evidence.slice(0, 2).map((e) => <li key={e.claim}><b>{e.value}</b><div><p className="ev-claim">{e.claim}</p><p className="ev-method">Locked test set, Llama 3.1 8B, three training runs.</p></div></li>)}</ul> : null}
+            </div>
           </div>
-          <p className="links"><Link className="btn line" href="/work/purelane">Read the project notes →</Link><span>Private source · Pre-alpha</span></p>
+          <p className="links"><Link className="btn line" href="/work/purelane">Read the project notes →</Link>{purelane.links.map((l) => <a key={l.href} href={l.href}>{l.label} ↗</a>)}</p>
         </article>
 
         <article className="proj wrap" aria-labelledby="t4">

@@ -2,8 +2,9 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { allCaseStudies, getCaseStudy } from "@/content/work"
+import { allCaseStudies, getCaseStudy, type Evidence } from "@/content/work"
 import { RecallChart, ClaimsWaffle, InjectionChart, CorpusChart } from "@/components/site/charts"
+import { DemoFigure } from "@/components/site/demo-figure"
 import { Transcript } from "@/components/site/transcript"
 import { verdict, GEOCHEM_CORPUS, fmt } from "@/components/site/data"
 
@@ -63,6 +64,25 @@ function Section({ n, title, children }: { n: string; title: string; children: R
   )
 }
 
+function EvidenceList({ items }: { items: Evidence[] }) {
+  return (
+    <ul className="ev">
+      {items.map((e) => (
+        <li key={e.claim}>
+          <b>{e.value}</b>
+          <div>
+            <p className="ev-claim">{e.claim}</p>
+            <p className="ev-method">
+              {e.method}
+              {e.asOf ? <span className="ev-date"> As of {e.asOf}.</span> : null}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const study = getCaseStudy(slug)
@@ -74,9 +94,11 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     return (
       <main id="main" className="cs wrap">
         <p className="back"><Link href="/#work">← All work</Link></p>
-        <header className="cs-head"><p className="lab">{study.status} · {study.stack.join(" / ")}</p><h1>{study.title}</h1><p className="cs-sum">{study.summary}</p>{study.links.length > 0 ? <p className="ctas">{study.links.map((link) => <a className="btn" href={link.href} key={link.href}>{link.label} ↗</a>)}</p> : null}</header>
+        <header className="cs-head"><p className="lab">{study.status} · {study.stack.join(" / ")}</p><h1>{study.title}</h1><p className="cs-sum">{study.summary}</p>{study.links.length > 0 ? <p className="ctas">{study.links.map((link, i) => <a className={i === 0 ? "btn" : "btn line"} href={link.href} key={link.href}>{link.label} ↗</a>)}</p> : null}</header>
+        {study.figure ? <DemoFigure figure={study.figure} /> : null}
         <div className="experience-intro serif-stack"><p>{study.introduction}</p></div>
         {study.sections.map((section, i) => <Section key={section.title} n={String(i + 1).padStart(2, "0")} title={section.title}><div className="serif-stack">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></Section>)}
+        {study.evidence ? <Section n={String(study.sections.length + 1).padStart(2, "0")} title="Results"><EvidenceList items={study.evidence} /></Section> : null}
         <nav className="next" aria-label="Next project"><span className="lab">Next</span><Link href={`/work/${next.slug}`}>{next.title} →</Link></nav>
       </main>
     )
@@ -135,20 +157,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     "Results & verification",
     <div key="e">
       {FIGURES[study.slug] ? <div className="cs-figs">{FIGURES[study.slug]}</div> : null}
-      <ul className="ev">
-        {study.evidence.map((e) => (
-          <li key={e.claim}>
-            <b>{e.value}</b>
-            <div>
-              <p className="ev-claim">{e.claim}</p>
-              <p className="ev-method">
-                {e.method}
-                {e.asOf ? <span className="ev-date"> As of {e.asOf}.</span> : null}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <EvidenceList items={study.evidence} />
     </div>,
   ])
   if (study.rejected && study.rejected.length > 0) {

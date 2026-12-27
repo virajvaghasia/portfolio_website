@@ -11,8 +11,8 @@ describe("case study content invariants", () => {
   });
   it("gives every evidence entry a non-empty method", () => {
     for (const study of allCaseStudies()) {
-      if (study.kind === "experience" || study.kind === "overview") continue;
-      for (const e of study.evidence) {
+      if (study.kind === "experience") continue;
+      for (const e of study.evidence ?? []) {
         expect(
           e.method.trim(),
           `${study.slug} / "${e.claim}" has no method`,

@@ -39,7 +39,7 @@ Keep project claims tied to their sources and date measured figures. A private r
 | --- | --- | --- |
 | SQLAlchemy Upgrade Agent | `/work/sqlalchemy-upgrade-agent` | [GitHub](https://github.com/virajvaghasia/sqlalchemy-upgrade-agent) · [Demo](https://virajvaghasia--sqlalchemy-upgrade-agent.modal.run) |
 | Financial platforms at Decimal Point Analytics | `/work/decimal-point-analytics` | Employer projects; source private |
-| Purelane | `/work/purelane` | Private; development status only |
+| Purelane | `/work/purelane` | [GitHub](https://github.com/virajvaghasia/purelane) · [Demo](https://purelane.duckdns.org) |
 | Geological literature pipeline | `/work/geochem-pipeline` | Private lab repository |
 | Dance With AI | `/work/dance-with-ai` | [Published paper](https://www.irjet.net/archives/V9/i4/IRJET-V9I4333.pdf) |
 

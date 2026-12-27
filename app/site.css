@@ -291,3 +291,7 @@ html { background: #e3e0d9; }
 
 /* WCAG 2.2 target size: standalone text links get a 24px-tall hit area without changing the type. */
 .site .back a, .site .cap a, .site .recording-note a { display: inline-block; padding-block: 5px; }
+
+.site .demo-figure { display: block; }
+.site .demo-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.site .cs .demo-figure { margin-top: 48px; max-width: 900px; }
