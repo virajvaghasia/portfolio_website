@@ -6,7 +6,7 @@ export const purelane: OverviewCaseStudy = {
   slug: "purelane",
   title: "Purelane",
   summary: "A document sanitizer for retrieval-based AI applications. It removes instructions an attacker planted in a document before the model reads it, and keeps the document’s own legitimate instructions.",
-  status: "Personal project · v0.1.0, pre-alpha",
+  status: "Open-source tool · v0.1.0, pre-alpha",
   stack: ["Python", "PyTorch", "ONNX Runtime", "FastAPI", "Svelte", "Docker"],
   period: "Oct 2026 – present",
   links: [

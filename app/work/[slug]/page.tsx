@@ -211,6 +211,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         ) : null}
       </header>
 
+      {study.figure ? <DemoFigure figure={study.figure} /> : null}
+
       <section className="cs-lead" aria-label="Headline figure">
         <b>{study.headline.value}</b>
         <div>

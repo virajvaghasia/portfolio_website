@@ -59,6 +59,8 @@ export type StudyBase = {
   stack: string[]
   period: string
   links: Link[]
+  /** A short demo. `still` replaces it for readers who ask for less motion. */
+  figure?: { src: string; still: string; width: number; height: number; alt: string }
 }
 
 export type TechnicalCaseStudy = StudyBase & {
@@ -86,8 +88,6 @@ export type OverviewCaseStudy = StudyBase & {
   kind: "overview"
   status: string
   introduction: string
-  /** A short demo. `still` replaces it for readers who ask for less motion. */
-  figure?: { src: string; still: string; width: number; height: number; alt: string }
   /** Measured figures, once a project is released. `method` stays required. */
   evidence?: Evidence[]
   sections: { title: string; paragraphs: string[] }[]

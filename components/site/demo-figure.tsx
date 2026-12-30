@@ -1,6 +1,6 @@
-import type { OverviewCaseStudy } from "@/content/work/types"
+import type { CaseStudy } from "@/content/work/types"
 
-export function DemoFigure({ figure }: { figure: NonNullable<OverviewCaseStudy["figure"]> }) {
+export function DemoFigure({ figure }: { figure: NonNullable<CaseStudy["figure"]> }) {
   return (
     <picture className="demo-figure">
       <source media="(prefers-reduced-motion: reduce)" srcSet={figure.still} />

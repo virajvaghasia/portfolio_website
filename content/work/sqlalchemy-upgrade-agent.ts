@@ -10,6 +10,13 @@ export const sqlalchemyUpgradeAgent: TechnicalCaseStudy = {
     { label: "Live service", href: "https://virajvaghasia--sqlalchemy-upgrade-agent.modal.run" },
     { label: "Source", href: "https://github.com/virajvaghasia/sqlalchemy-upgrade-agent" },
   ],
+  figure: {
+    src: "/sqlalchemy-demo.gif",
+    still: "/sqlalchemy-demo.png",
+    width: 900,
+    height: 450,
+    alt: "A line of SQLAlchemy 1.4 code breaks. The answer comes from the documentation and shows the page it used. A question the docs do not cover is declined. The right page is found for 68% of 91 test questions, up from 49%.",
+  },
   headline: {
     claim: "Correct documentation page in the top five",
     value: "49% → 68%",
